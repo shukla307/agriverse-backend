@@ -39,6 +39,9 @@ if DEBUG:
     ALLOWED_HOSTS = ["*"]
 else:
     ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()]
+    # Render sets this to the service's own <name>.onrender.com address (its health check uses it too).
+    if render_host := os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip():
+        ALLOWED_HOSTS.append(render_host)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
