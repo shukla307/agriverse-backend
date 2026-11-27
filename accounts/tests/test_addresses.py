@@ -158,3 +158,50 @@ def test_nobody_can_change_someone_elses_or_a_deleted_address(me, user):
 
 def test_patch_needs_login(api):
     assert api.patch("/api/me/addresses/1/", {}, format="json").status_code == 401
+
+
+# --- DELETE /api/me/addresses/{id}/ (Profile "मेरी जगहें", Phase 6 slice 1) ----------------------------
+
+
+def delete(api, pk):
+    return api.delete(f"/api/me/addresses/{pk}/")
+
+
+def test_delete_a_saved_place_hides_it_but_keeps_the_row(me, user):
+    home = post(me, JHUNSI).json()["id"]
+    field = post(me, {**JHUNSI, "label": "field"}).json()["id"]
+    assert delete(me, field).status_code == 204
+    assert [a["id"] for a in me.get("/api/me/addresses/").json()] == [home]
+    # Soft delete: old bookings / listings that copied this place still make sense.
+    assert Address.objects.get(pk=field).is_deleted
+    assert delete(me, field).status_code == 404  # already gone
+    assert patch(me, field, {"village": "x"}).status_code == 404
+
+
+def test_the_home_address_cannot_be_deleted(me, user):
+    home = post(me, JHUNSI).json()["id"]
+    res = delete(me, home)
+    assert res.status_code == 409
+    assert res.json()["error"]["code"] == "is_home"
+    user.refresh_from_db()
+    assert user.home_address_id == home and not Address.objects.get(pk=home).is_deleted
+
+
+def test_a_deleted_place_frees_room_under_the_limit(me, user):
+    post(me, JHUNSI)
+    extra = [post(me, {**JHUNSI, "label": "field"}).json()["id"] for _ in range(Address.MAX_PER_USER - 1)]
+    assert post(me, JHUNSI).status_code == 400
+    delete(me, extra[0])
+    assert post(me, JHUNSI).status_code == 201
+
+
+def test_nobody_can_delete_someone_elses_place(me):
+    other = User.objects.create_user(phone="+919999999999", firebase_uid="u2")
+    theirs = Address.objects.create(user=other, label="field", lat=25, lng=81)
+    assert delete(me, theirs.pk).status_code == 404
+    theirs.refresh_from_db()
+    assert not theirs.is_deleted
+
+
+def test_delete_needs_login(api):
+    assert api.delete("/api/me/addresses/1/").status_code == 401

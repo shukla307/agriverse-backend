@@ -215,6 +215,13 @@ def test_app_config_is_public(api):
     assert res.json()["min_version"] == "1.0.0"
 
 
+def test_app_config_gives_the_support_phone(api, settings):
+    settings.SUPPORT_PHONE = "+919876500000"
+    assert api.get("/api/app-config/").json()["support_phone"] == "+919876500000"
+    settings.SUPPORT_PHONE = ""  # not set: the app hides "मदद के लिए फ़ोन करें"
+    assert api.get("/api/app-config/").json()["support_phone"] == ""
+
+
 def test_old_endpoints_are_gone_on_v1(api):
     assert api.post("/api/auth/login/", {}, format="json").status_code == 404
     assert api.get("/api/equipment/search/").status_code == 404

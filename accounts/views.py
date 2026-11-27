@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import transaction
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -176,7 +177,9 @@ class AddressDetailView(APIView):
     """
     PATCH /api/me/addresses/{id}/ → change one of MY places (Profile: "बदलें" on the home address).
     The same row is edited, so changing the home again and again never hits the 20-places limit.
-    Someone else's, or a deleted one, is "not found". (DELETE comes with the full S20.)
+    Someone else's, or a deleted one, is "not found".
+    DELETE /api/me/addresses/{id}/ → forget one of MY places (Profile "मेरी जगहें"). Soft delete: bookings and listings
+    keep their own copy of the place. The home address can't be deleted (409 is_home); change it with PATCH instead.
     """
 
     def patch(self, request, pk):
@@ -188,6 +191,19 @@ class AddressDetailView(APIView):
         ser.validated_data.pop("make_home", None)  # this one is already where it is; only its place changes
         ser.save()
         return Response(AddressSerializer(address).data)
+
+    def delete(self, request, pk):
+        with transaction.atomic():
+            # Locked like POST, so "make another place home" and this delete can't cross each other.
+            user = User.objects.select_for_update().get(pk=request.user.pk)
+            address = Address.objects.filter(pk=pk, user=user, is_deleted=False).first()
+            if address is None:
+                raise ApiError("not_found", status.HTTP_404_NOT_FOUND)
+            if user.home_address_id == address.pk:
+                raise ApiError("is_home", status.HTTP_409_CONFLICT)
+            address.is_deleted = True
+            address.save(update_fields=["is_deleted"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class AppConfigView(APIView):
@@ -201,7 +217,7 @@ class AppConfigView(APIView):
             {
                 "min_version": "1.0.0",
                 "latest_version": "1.0.0",
-                "support_phone": "",
+                "support_phone": settings.SUPPORT_PHONE,
                 "booking_expiry_minutes": 120,
             }
         )
