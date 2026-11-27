@@ -10,7 +10,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from core.errors import ApiError
 from notifications.models import DeviceToken
 
-from . import firebase
+from . import deletion, firebase
 from .models import Address, User
 from .phone import is_indian_mobile
 from .serializers import (
@@ -127,8 +127,10 @@ class LogoutView(APIView):
 
 class MeView(APIView):
     """
-    GET   /api/me/ → the logged-in user.
-    PATCH /api/me/ {name?, photo_url?} → the updated user (S4 name + photo).
+    GET    /api/me/ → the logged-in user.
+    PATCH  /api/me/ {name?, photo_url?} → the updated user (S4 name + photo).
+    DELETE /api/me/ {"confirm": true} → 204: the account is deleted for good (accounts/deletion.py, Phase 6 slice 2).
+           Without confirm → 400 confirm: required (a stray DELETE can't wipe anyone).
     """
 
     def get(self, request):
@@ -144,6 +146,19 @@ class MeView(APIView):
         if changed:
             user.save(update_fields=changed)
         return Response(UserSerializer(user).data)
+
+    def delete(self, request):
+        if request.data.get("confirm") is not True:
+            raise ApiError("validation_error", fields={"confirm": "required"})
+        deletion.delete_account(request.user)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class DeletionPreviewView(APIView):
+    """GET /api/me/deletion-preview/ → {bookings, listings}: what deleting would cancel / remove now (the confirm screen)."""
+
+    def get(self, request):
+        return Response(deletion.preview(request.user))
 
 
 class AddressListView(APIView):

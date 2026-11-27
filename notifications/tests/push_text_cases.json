@@ -1,5 +1,5 @@
 {
- "_note": "Push sentences (glossary §8). The server (notifications/push_text.py) and the app (notification_words.dart) must both give `text`. Keep agriverse_app/test/fixtures/push_text_cases.json an exact copy.",
+ "_note": "Push sentences (glossary §8). The server (notifications/push_text.py) and the app (notification_words.dart) must both give `text`. Keep agriverse_app/test/fixtures/push_text_cases.json an exact copy. An empty name = a deleted account → \"हटाया गया यूज़र\" (glossary deleted_user, Phase 6 slice 2).",
  "cases": [
   {
    "type": "booking_requested",
@@ -169,6 +169,32 @@
    },
    "now": "2026-11-23T20:00:00+05:30",
    "text": "आज का काम पूरा हुआ।"
+  },
+  {
+   "type": "booking_cancelled_by_renter",
+   "params": {
+    "renter": "",
+    "owner": "Ramesh",
+    "machine": "ट्रैक्टर",
+    "implement": null,
+    "start": "2026-11-24T08:00:00+05:30",
+    "end": "2026-11-24T10:00:00+05:30"
+   },
+   "now": "2026-11-23T07:30:00+05:30",
+   "text": "हटाया गया यूज़र ने कल की बुकिंग रद्द कर दी।"
+  },
+  {
+   "type": "booking_cancelled_by_owner",
+   "params": {
+    "renter": "Suresh",
+    "owner": "",
+    "machine": "ट्रैक्टर",
+    "implement": null,
+    "start": "2026-11-24T08:00:00+05:30",
+    "end": "2026-11-24T10:00:00+05:30"
+   },
+   "now": "2026-11-23T07:30:00+05:30",
+   "text": "हटाया गया यूज़र ने कल की बुकिंग रद्द कर दी।"
   }
  ]
 }

@@ -122,6 +122,10 @@ FIREBASE_STORAGE_BUCKET = os.environ.get("FIREBASE_STORAGE_BUCKET", f"{FIREBASE_
 # send pushes only. Its path goes in .env (locally) or is a Render secret file. Empty = pushes are off.
 FIREBASE_CREDENTIALS_PATH = os.environ.get("FIREBASE_CREDENTIALS_PATH", "").strip()
 
+# Phase 6 slice 2 (decision §24): a SECOND, narrow key (Firebase Authentication Admin + object admin on our bucket
+# only) to delete a deleted person's Firebase login and Storage files. Empty = that cleanup waits (accounts/firebase_cleanup.py).
+FIREBASE_ADMIN_CREDENTIALS_PATH = os.environ.get("FIREBASE_ADMIN_CREDENTIALS_PATH", "").strip()
+
 # Profile "मदद के लिए फ़ोन करें" (GET /api/app-config/). Empty = the app hides the row. Moves into admin in Phase 6 slice 5.
 SUPPORT_PHONE = os.environ.get("SUPPORT_PHONE", "").strip()
 

@@ -106,3 +106,19 @@ class Address(models.Model):
 
     def __str__(self):
         return f"{self.get_label_display()} {self.village or ''} ({self.lat}, {self.lng})"
+
+
+class PendingFirebaseCleanup(models.Model):
+    """
+    A deleted account whose Firebase login / Storage files still have to go (accounts/deletion.py).
+    Removed once firebase_cleanup.run() succeeds; run_booking_jobs retries the rest every few minutes.
+    Only the Firebase uid is kept: no name, no phone.
+    """
+
+    uid = models.CharField(max_length=128, unique=True)
+    attempts = models.PositiveIntegerField(default=0)
+    last_error = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.uid} ({self.attempts} tries)"

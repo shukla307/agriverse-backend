@@ -68,6 +68,15 @@
     `push_text.py` = the Hindi sentences (copy of the app's; `tests/push_text_cases.json` shared with the app).
     Key: `FIREBASE_CREDENTIALS_PATH` (a push-only service-account JSON OUTSIDE git; empty = pushes off). The root
     `conftest.py` forces it empty in tests, so a test can never reach Firebase.
+  - **Delete account (Phase 6 slice 2):** `accounts/deletion.py` = THE routine (`DELETE /api/me/` {confirm: true}, later the
+    web request): anonymise FIRST (so cancellation notifications/pushes carry no name; empty name = "हटाया गया यूज़र" in the
+    app and `push_text.py`), cancel active bookings both sides (notify), listings removed, addresses / devices / own
+    notifications deleted, name dropped from others' notifications, tokens blacklisted. `firebase_cleanup.py` (after commit,
+    narrow key `FIREBASE_ADMIN_CREDENTIALS_PATH`; empty = waits) deletes the Firebase login + `profiles/{uid}/`,
+    `listings/{uid}/`; failures leave `PendingFirebaseCleanup` (uid only), retried by `run_booking_jobs`; a uid that signed
+    up again is never deleted. `GET /api/me/deletion-preview/` = {bookings, listings}. Root conftest forces the key empty.
+  - **Staging (decision §24):** Render `agriverse-api` from branch `v1` at https://api.khetisadhan.com (steps:
+    `~/agriverse/docs/09-staging-setup.md`). `RENDER_EXTERNAL_HOSTNAME` is added to ALLOWED_HOSTS; `.python-version` = 3.11.9.
   - `core/storage.py` `bucket_path(url)`: the one check for "is this link a file in OUR bucket?".
     `core/pagination.py` `Pages`: 20 per page → `{count, next_page, results}`.
   - The old `api/` and `equipment/` apps (and the commented-out `core/firebase.py`) were **deleted on `v1`** (cleanup, 2026-11-19). They exist only on `master`.

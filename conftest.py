@@ -23,3 +23,8 @@ def _no_real_pushes(settings, monkeypatch):
 
     settings.FIREBASE_CREDENTIALS_PATH = ""
     monkeypatch.setattr(push, "_app", None)
+    # ...and never delete anything real in Firebase (slice 2's narrow key).
+    from accounts import firebase_cleanup
+
+    settings.FIREBASE_ADMIN_CREDENTIALS_PATH = ""
+    monkeypatch.setattr(firebase_cleanup, "_app", None)

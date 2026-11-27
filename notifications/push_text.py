@@ -28,6 +28,8 @@ TEXTS = {
     "booking_completed": "{date} का काम पूरा हुआ।",
 }
 
+DELETED_USER = "हटाया गया यूज़र"  # glossary deleted_user ✅
+
 
 def hour(h: int) -> str:
     """HindiTime.hour: 4–11 सुबह, 12–15 दोपहर, 16–19 शाम, else रात; 12-hour numbers, never AM/PM."""
@@ -67,7 +69,8 @@ def text(kind: str, params: dict, now: datetime) -> str:
             time_words = f"{hour(start.hour)} से {hour(to)} तक"
     machine = " + ".join(p for p in (params.get("machine") or "", params.get("implement")) if p is not None)
     sentence = TEXTS.get(kind, TEXTS["booking_expired"]).format(
-        renter=params.get("renter") or "", owner=params.get("owner") or "",
+        # An empty name = the person deleted their account (Phase 6 slice 2): glossary deleted_user.
+        renter=params.get("renter") or DELETED_USER, owner=params.get("owner") or DELETED_USER,
         machine=machine, date=date_word, time=time_words,
     )
     return re.sub(" {2,}", " ", sentence)
