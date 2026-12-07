@@ -1,0 +1,157 @@
+{% extends "pages/base.html" %}
+{% block title %}गोपनीयता नीति / Privacy policy{% endblock %}
+{% block content %}
+<h1>गोपनीयता नीति</h1>
+<p class="muted">AgriVerse – खेती साधन ऐप (Android) · आख़िरी बदलाव: {{ updated }}</p>
+<div class="lang"><a href="#hi">हिंदी</a><a href="#en">English</a></div>
+
+<section id="hi">
+<div class="card">
+  <strong>छोटे में:</strong> हम सिर्फ़ वही जानकारी लेते हैं जो मशीन किराए पर देने-लेने के लिए ज़रूरी है। हम आपकी जानकारी
+  बेचते नहीं, विज्ञापन नहीं दिखाते, और ऐप में पैसे का लेन-देन नहीं होता। आपका फ़ोन नंबर दूसरे किसान को तभी दिखता है जब
+  बुकिंग पक्की हो जाए। आप कभी भी ऐप में या <a href="/delete-account/">इस पेज</a> से अपना खाता हटा सकते हैं।
+</div>
+
+<h2>1. यह नीति किसकी है</h2>
+<p>AgriVerse – खेती साधन ऐप {{ owner_name }} चलाती हैं (कोई रजिस्टर्ड कंपनी नहीं)। संपर्क:
+<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, फ़ोन {{ support_phone }}।</p>
+
+<h2>2. हम कौन सी जानकारी लेते हैं, और क्यों</h2>
+<ul>
+  <li><strong>मोबाइल नंबर:</strong> लॉग इन के लिए (SMS से आए कोड से)। बुकिंग पक्की होने पर दूसरे किसान को दिखता है, ताकि आप बात कर सकें।</li>
+  <li><strong>नाम और फ़ोटो (फ़ोटो ज़रूरी नहीं):</strong> ताकि दूसरा किसान जाने कि वह किससे बात कर रहा है। दूसरों को सिर्फ़ आपका पहला नाम दिखता है।</li>
+  <li><strong>जगहें (घर, खेत):</strong> नक्शे पर पिन, गाँव/ज़िला और पास की पहचान (जैसे मंदिर)। पास की मशीनें ढूँढने और मशीन/खेत की जगह बताने के लिए।</li>
+  <li><strong>फ़ोन की लोकेशन (GPS):</strong> सिर्फ़ तब, जब आप "वर्तमान लोकेशन" या "मेरी अभी की जगह" दबाते हैं। ऐप पीछे से (बंद होने पर) लोकेशन नहीं लेता।</li>
+  <li><strong>मशीन की जानकारी:</strong> मशीन, औज़ार, किराया, फ़ोटो, जानकारी और मशीन की जगह, जो आप डालते हैं।</li>
+  <li><strong>बुकिंग:</strong> कौन सी मशीन, किस दिन, कितने बजे, कितने घंटे, खेत की जगह, और बुकिंग का पूरा इतिहास।</li>
+  <li><strong>सूचनाएँ:</strong> बुकिंग की सूचनाएँ भेजने के लिए फ़ोन का एक पता (Firebase का installation ID)। लॉग आउट पर यह हट जाता है।</li>
+  <li><strong>आवाज़ से खोज:</strong> माइक दबाने पर आपकी आवाज़ फ़ोन की Google आवाज़-सेवा लिखती है; हमें सिर्फ़ लिखा हुआ शब्द (जैसे "ट्रैक्टर") मिलता है। हम आवाज़ रिकॉर्ड या सेव नहीं करते।</li>
+  <li><strong>ऐप बंद होने की रिपोर्ट:</strong> ऐप अचानक बंद हो जाए तो फ़ोन का मॉडल, Android वर्ज़न और गड़बड़ी की जानकारी (Firebase Crashlytics), ताकि हम उसे ठीक कर सकें।</li>
+  <li><strong>सर्वर के लॉग:</strong> हर अनुरोध का समय, पता और नतीजा, सुरक्षा और गड़बड़ी ढूँढने के लिए।</li>
+</ul>
+<p>हम आपके संपर्क (contacts), SMS, कॉल की सूची, या फ़ोन की दूसरी फ़ाइलें नहीं पढ़ते। SMS का कोड सिर्फ़ आपकी इजाज़त से अपने-आप भरता है।</p>
+
+<h2>3. कौन क्या देखता है</h2>
+<table>
+  <tr><th>जानकारी</th><th>दूसरे किसान को कब दिखती है</th></tr>
+  <tr><td>पहला नाम, गाँव, लगभग दूरी, मशीन, फ़ोटो, किराया</td><td>मशीन ढूँढते समय (मशीन वाले की)। बुकिंग माँगने पर (किराए पर लेने वाले का)।</td></tr>
+  <tr><td>फ़ोन नंबर, सही पिन, पास की पहचान</td><td>सिर्फ़ बुकिंग पक्की होने के बाद, उसी बुकिंग के दोनों किसानों को।</td></tr>
+  <tr><td>बाक़ी सब</td><td>किसी को नहीं। सिर्फ़ आप, और ज़रूरत पड़ने पर हम (शिकायत या गड़बड़ी देखने के लिए)।</td></tr>
+</table>
+
+<h2>4. हम जानकारी किसके साथ रखते हैं</h2>
+<p>हम आपकी जानकारी बेचते नहीं, और विज्ञापन के लिए किसी को नहीं देते। ऐप चलाने के लिए ये सेवाएँ इस्तेमाल होती हैं:</p>
+<ul>
+  <li><strong>Google Firebase:</strong> लॉग इन (SMS कोड), फ़ोटो रखना (मुंबई, भारत), सूचनाएँ भेजना, ऐप बंद होने की रिपोर्ट।</li>
+  <li><strong>Render:</strong> हमारा सर्वर और डेटाबेस (सिंगापुर)। इसलिए कुछ जानकारी भारत के बाहर रखी जाती है।</li>
+  <li><strong>Google Maps / Android:</strong> नक्शा दिखाने और जगह का नाम ढूँढने के लिए।</li>
+</ul>
+<p>क़ानून के अनुसार माँगे जाने पर (जैसे अदालत या पुलिस) हम ज़रूरी जानकारी दे सकते हैं।</p>
+
+<h2>5. कितने समय तक रखते हैं</h2>
+<ul>
+  <li>जब तक आपका खाता है।</li>
+  <li><strong>खाता हटाने पर:</strong> नाम, फ़ोटो, नंबर, जगहें, मशीनें, मशीन की फ़ोटो और सूचनाएँ हटा दी जाती हैं; चल रही बुकिंग रद्द हो जाती हैं।
+      पुरानी बुकिंग का रिकॉर्ड बिना नाम और नंबर के रहता है, ताकि दूसरे किसान का इतिहास सही रहे।</li>
+  <li>सर्वर के लॉग और बैकअप 30 दिन के अंदर अपने-आप मिट जाते हैं।</li>
+  <li>वेब से खाता हटाने का अनुरोध (नंबर और तारीख़) काम पूरा होने के 180 दिन बाद मिटा दिया जाता है।</li>
+</ul>
+
+<h2>6. आपके अधिकार</h2>
+<ul>
+  <li><strong>देखना और बदलना:</strong> नाम, फ़ोटो और जगहें ऐप के "प्रोफ़ाइल" में बदलें। अपनी पूरी जानकारी की कॉपी चाहिए तो हमें लिखें।</li>
+  <li><strong>हटाना:</strong> ऐप में प्रोफ़ाइल → "खाता हटाएँ", या <a href="/delete-account/">यह पेज</a> (अगर ऐप नहीं है)।</li>
+  <li><strong>इजाज़त वापस लेना:</strong> लोकेशन, माइक और सूचना की इजाज़त फ़ोन की सेटिंग में कभी भी बंद करें; ऐप बाक़ी काम करता रहेगा।</li>
+  <li><strong>नामित व्यक्ति:</strong> आप किसी को चुन सकते हैं जो आपकी मृत्यु या असमर्थता पर ये अधिकार इस्तेमाल करे। हमें लिखें।</li>
+  <li><strong>शिकायत:</strong> {{ owner_name }}, <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, {{ support_phone }}। हम 7 दिन में जवाब देंगे।
+      संतुष्ट न हों तो आप भारत के डेटा संरक्षण बोर्ड (Data Protection Board of India) से शिकायत कर सकते हैं।</li>
+</ul>
+
+<h2>7. सुरक्षा</h2>
+<p>ऐप और सर्वर के बीच सब कुछ HTTPS से जाता है। लॉग इन की चाबियाँ फ़ोन में सुरक्षित (encrypted) जगह रहती हैं। लॉग आउट करने पर
+फ़ोन से आपकी जानकारी और सूचनाएँ हट जाती हैं, ताकि फ़ोन इस्तेमाल करने वाले अगले व्यक्ति को न दिखें।</p>
+
+<h2>8. बच्चे</h2>
+<p>यह ऐप 18 साल से बड़े किसानों के लिए है। हम जानबूझकर बच्चों की जानकारी नहीं लेते।</p>
+
+<h2>9. बदलाव</h2>
+<p>नीति बदलने पर हम इस पेज की तारीख़ बदलेंगे, और बड़े बदलाव ऐप में भी बताएँगे।</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="muted">AgriVerse – Kheti Sadhan app (Android) · Last updated: {{ updated }}</p>
+<div class="card">
+  <strong>In short:</strong> we collect only what is needed to rent farm machines between farmers. We don't sell your
+  data, show ads, or handle payments in the app. Your phone number is shown to the other farmer only once a booking is
+  confirmed. You can delete your account at any time in the app or on <a href="/delete-account/">this page</a>.
+</div>
+
+<h2>1. Who we are</h2>
+<p>The AgriVerse – Kheti Sadhan app is run by {{ owner_name }} (an individual, not a registered company). Contact:
+<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, phone {{ support_phone }}.</p>
+
+<h2>2. What we collect, and why</h2>
+<ul>
+  <li><strong>Mobile number:</strong> to log in (one-time SMS code). Shown to the other farmer once a booking is confirmed, so you can talk.</li>
+  <li><strong>Name and photo (photo optional):</strong> so the other farmer knows who they deal with. Others see your first name only.</li>
+  <li><strong>Saved places (home, field):</strong> a map pin, village/district and a landmark. Used to find machines nearby and to say where the machine or the work is.</li>
+  <li><strong>Device location (GPS):</strong> only when you tap "use current location" / "मेरी अभी की जगह". The app does not collect location in the background.</li>
+  <li><strong>Machine listings:</strong> the machine, attachments, prices, photos, description and the machine's place, as you enter them.</li>
+  <li><strong>Bookings:</strong> which machine, day, start time, hours, the field's place, and each booking's history.</li>
+  <li><strong>Notifications:</strong> a device address for push notifications (Firebase installation ID), removed when you log out.</li>
+  <li><strong>Voice search:</strong> when you tap the mic, your phone's Google speech service turns speech into text; we receive only the text (e.g. "tractor"). We don't record or store audio.</li>
+  <li><strong>Crash reports:</strong> if the app crashes: device model, Android version and technical details (Firebase Crashlytics), so we can fix it.</li>
+  <li><strong>Server logs:</strong> time, address and result of each request, for security and fixing problems.</li>
+</ul>
+<p>We do not read your contacts, SMS, call log or other files. The SMS code is filled in automatically only with your permission.</p>
+
+<h2>3. Who sees what</h2>
+<table>
+  <tr><th>Information</th><th>When another farmer sees it</th></tr>
+  <tr><td>First name, village, approximate distance, machine, photos, prices</td><td>While searching (the owner's); when a booking is requested (the renter's).</td></tr>
+  <tr><td>Phone number, exact pin, landmark</td><td>Only after a booking is confirmed, to the two farmers of that booking.</td></tr>
+  <tr><td>Everything else</td><td>Nobody. Only you, and us when needed (to handle a report or a problem).</td></tr>
+</table>
+
+<h2>4. Who we share it with</h2>
+<p>We don't sell your data or share it for advertising. We use these services to run the app:</p>
+<ul>
+  <li><strong>Google Firebase:</strong> login (SMS codes), photo storage (Mumbai, India), push notifications, crash reports.</li>
+  <li><strong>Render:</strong> our server and database (Singapore), so some data is stored outside India.</li>
+  <li><strong>Google Maps / Android:</strong> showing maps and looking up place names.</li>
+</ul>
+<p>We may disclose information when the law requires it (e.g. a court or police order).</p>
+
+<h2>5. How long we keep it</h2>
+<ul>
+  <li>As long as your account exists.</li>
+  <li><strong>When you delete your account:</strong> your name, photo, number, places, machines, machine photos and notifications are deleted, and
+      open bookings are cancelled. Past bookings stay without your name or number, so the other farmer's history still makes sense.</li>
+  <li>Server logs and backups are erased automatically within 30 days.</li>
+  <li>A web deletion request (number and date) is erased 180 days after it was handled.</li>
+</ul>
+
+<h2>6. Your rights</h2>
+<ul>
+  <li><strong>Access and correction:</strong> change your name, photo and places in the app's Profile. Write to us for a copy of your data.</li>
+  <li><strong>Erasure:</strong> Profile → "खाता हटाएँ" (Delete account) in the app, or <a href="/delete-account/">this page</a> without the app.</li>
+  <li><strong>Withdraw consent:</strong> turn off location, microphone or notification permission in your phone's settings at any time; the rest of the app keeps working.</li>
+  <li><strong>Nominee:</strong> you may name a person to exercise these rights if you die or cannot. Write to us.</li>
+  <li><strong>Grievances:</strong> {{ owner_name }}, <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, {{ support_phone }}. We reply within 7 days.
+      If you are not satisfied, you may complain to the Data Protection Board of India.</li>
+</ul>
+
+<h2>7. Security</h2>
+<p>Everything between the app and our server travels over HTTPS. Login keys are kept in encrypted storage on the phone.
+Logging out removes your data and notifications from the phone, so the next person using it doesn't see them.</p>
+
+<h2>8. Children</h2>
+<p>The app is for farmers aged 18 and over. We do not knowingly collect children's data.</p>
+
+<h2>9. Changes</h2>
+<p>When this policy changes we update the date on this page, and tell you in the app about important changes.</p>
+</section>
+{% endblock %}

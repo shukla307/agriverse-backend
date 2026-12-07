@@ -1,0 +1,123 @@
+{% extends "pages/base.html" %}
+{% block title %}नियम / Terms of use{% endblock %}
+{% block content %}
+<h1>इस्तेमाल के नियम</h1>
+<p class="muted">AgriVerse – खेती साधन ऐप · आख़िरी बदलाव: {{ updated }}</p>
+<div class="lang"><a href="#hi">हिंदी</a><a href="#en">English</a></div>
+
+<section id="hi">
+<div class="card">ऐप में आगे बढ़कर (नाम डालकर) आप ये नियम और हमारी <a href="/privacy/">गोपनीयता नीति</a> मानते हैं।</div>
+
+<h2>1. यह ऐप क्या करता है</h2>
+<p>खेती साधन मशीन वाले किसानों और मशीन चाहने वाले किसानों को आपस में मिलाता है। बुकिंग, काम, दाम और पैसे का लेन-देन
+दोनों किसानों के बीच होता है। ऐप में पैसे नहीं लिए या दिए जाते। पक्का दाम मालिक से बात करके तय होता है।</p>
+
+<h2>2. आपका खाता</h2>
+<ul>
+  <li>आपकी उम्र 18 साल या ज़्यादा हो, और आप अपने ही मोबाइल नंबर से खाता बनाएँ।</li>
+  <li>अपना सही नाम डालें। एक व्यक्ति, एक खाता।</li>
+  <li>अपने फ़ोन और SMS कोड को सुरक्षित रखें; आपके खाते से जो होता है उसकी ज़िम्मेदारी आपकी है।</li>
+</ul>
+
+<h2>3. मशीन जोड़ने के नियम</h2>
+<ul>
+  <li>सिर्फ़ वही मशीन जोड़ें जो सच में आपकी है या जिसे देने का आपको हक़ है।</li>
+  <li>फ़ोटो आपकी अपनी मशीन की हों, किराया और जानकारी सच हो।</li>
+  <li>मशीन चलने लायक और सुरक्षित हो। जिस मशीन के लिए क़ानून में लाइसेंस, रजिस्ट्रेशन या इजाज़त चाहिए (जैसे ड्रोन, ट्रैक्टर), वह आपके पास हो।</li>
+  <li>जिस दिन मशीन नहीं दे सकते, वह दिन बंद करें; बुकिंग का समय पर जवाब दें।</li>
+</ul>
+
+<h2>4. बुकिंग के नियम</h2>
+<ul>
+  <li>बुकिंग तभी पक्की होती है जब मालिक "हाँ, मंज़ूर" दबाए। उसके बाद दोनों किसान फ़ोन पर बात करके काम और दाम तय करें।</li>
+  <li>पैसे सीधे मालिक को दें। ऐप में दिखा किराया अनुमान है।</li>
+  <li>रद्द करना पड़े तो जल्दी करें और वजह बताएँ। बार-बार बिना वजह रद्द करने पर खाता बंद हो सकता है।</li>
+</ul>
+
+<h2>5. यह मना है</h2>
+<ul>
+  <li>नकली मशीन, ग़लत दाम या ग़लत जगह डालना।</li>
+  <li>किसी को गाली देना, धमकाना, परेशान करना, या धोखा देना।</li>
+  <li>किसी और की फ़ोटो या जानकारी उसकी इजाज़त के बिना डालना।</li>
+  <li>ग़ैर-क़ानूनी, अश्लील या नफ़रत फैलाने वाली कोई चीज़ डालना।</li>
+  <li>दूसरे किसान का नंबर बुकिंग के अलावा किसी और काम (जैसे विज्ञापन) के लिए इस्तेमाल करना।</li>
+  <li>ऐप या सर्वर को नुकसान पहुँचाने, या बहुत सारे झूठे अनुरोध भेजने की कोशिश।</li>
+</ul>
+
+<h2>6. शिकायत और कार्रवाई</h2>
+<p>कुछ ग़लत दिखे तो ऐप में "शिकायत करें" दबाएँ, या हमें <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> /
+{{ support_phone }} पर बताएँ। हम शिकायत देखकर मशीन छिपा सकते हैं, और नियम तोड़ने वाले का खाता बंद कर सकते हैं।</p>
+
+<h2>7. ज़िम्मेदारी</h2>
+<p>हम सिर्फ़ किसानों को मिलाते हैं। मशीन की हालत, काम की क्वालिटी, सुरक्षा, दुर्घटना, नुकसान और पैसों का लेन-देन
+दोनों किसानों की आपसी ज़िम्मेदारी है। क़ानून जितनी इजाज़त देता है, उससे ज़्यादा हम इनके लिए ज़िम्मेदार नहीं हैं।
+ऐप "जैसा है" दिया जाता है; हम कोशिश करते हैं कि यह हमेशा चले, पर इसकी गारंटी नहीं दे सकते।</p>
+
+<h2>8. खाता हटाना</h2>
+<p>आप कभी भी ऐप में प्रोफ़ाइल → "खाता हटाएँ" से, या <a href="/delete-account/">इस पेज</a> से खाता हटा सकते हैं।</p>
+
+<h2>9. बदलाव और क़ानून</h2>
+<p>नियम बदलने पर इस पेज की तारीख़ बदलेगी और बड़े बदलाव ऐप में बताए जाएँगे। ये नियम भारत के क़ानून के अनुसार हैं।
+संपर्क: {{ owner_name }}, <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, {{ support_phone }}।</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Terms of use</h1>
+<p class="muted">AgriVerse – Kheti Sadhan app · Last updated: {{ updated }}</p>
+<div class="card">By continuing in the app (entering your name) you accept these terms and our <a href="/privacy/">privacy policy</a>.</div>
+
+<h2>1. What the app does</h2>
+<p>Kheti Sadhan connects farmers who own machines with farmers who need them. Bookings, the work, the price and payment are
+between the two farmers. No money is taken or paid in the app. The final price is agreed with the owner by phone.</p>
+
+<h2>2. Your account</h2>
+<ul>
+  <li>You must be 18 or older and use your own mobile number.</li>
+  <li>Use your real name. One person, one account.</li>
+  <li>Keep your phone and SMS codes safe; you are responsible for what happens through your account.</li>
+</ul>
+
+<h2>3. Listing a machine</h2>
+<ul>
+  <li>List only machines you own or have the right to rent out.</li>
+  <li>Photos must be of your own machine; prices and details must be true.</li>
+  <li>The machine must be in working, safe condition. Where the law requires a licence, registration or permission (e.g. drones, tractors), you must have it.</li>
+  <li>Close the days you can't provide the machine, and answer requests in time.</li>
+</ul>
+
+<h2>4. Bookings</h2>
+<ul>
+  <li>A booking is confirmed only when the owner taps "हाँ, मंज़ूर" (accept). Then both farmers agree the work and price by phone.</li>
+  <li>Pay the owner directly. The price shown in the app is an estimate.</li>
+  <li>If you must cancel, do it early and give the reason. Repeated cancelling without reason can lead to the account being closed.</li>
+</ul>
+
+<h2>5. Not allowed</h2>
+<ul>
+  <li>Fake machines, false prices or a false location.</li>
+  <li>Abuse, threats, harassment or fraud.</li>
+  <li>Posting someone else's photos or details without their permission.</li>
+  <li>Anything illegal, obscene or hateful.</li>
+  <li>Using another farmer's number for anything other than the booking (e.g. advertising).</li>
+  <li>Trying to harm the app or server, or sending large numbers of false requests.</li>
+</ul>
+
+<h2>6. Reports and action</h2>
+<p>If something looks wrong, tap "शिकायत करें" (Report) in the app, or tell us at <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> /
+{{ support_phone }}. After looking at a report we may hide a listing and close the account of someone who breaks these terms.</p>
+
+<h2>7. Responsibility</h2>
+<p>We only connect farmers. The machine's condition, the quality of the work, safety, accidents, damage and payments are the
+responsibility of the two farmers between themselves. To the extent the law allows, we are not liable for them. The app is
+provided "as is"; we try to keep it running but cannot guarantee it.</p>
+
+<h2>8. Deleting your account</h2>
+<p>You can delete your account at any time: Profile → "खाता हटाएँ" in the app, or <a href="/delete-account/">this page</a>.</p>
+
+<h2>9. Changes and law</h2>
+<p>When these terms change, the date on this page changes and important changes are shown in the app. These terms are governed
+by the laws of India. Contact: {{ owner_name }}, <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, {{ support_phone }}.</p>
+</section>
+{% endblock %}

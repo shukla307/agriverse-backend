@@ -1,0 +1,35 @@
+{% extends "pages/base.html" %}
+{% block title %}खाता हटाएँ / Delete account{% endblock %}
+{% block content %}
+<h1>खाता हटाएँ</h1>
+<p class="muted">AgriVerse – खेती साधन · Delete your account</p>
+
+<div class="card">
+  <strong>ऐप है?</strong> सबसे आसान: ऐप में <strong>प्रोफ़ाइल → खाता हटाएँ</strong>। तुरंत हो जाता है।<br>
+  <span lang="en"><strong>Have the app?</strong> Easiest: <strong>Profile → खाता हटाएँ</strong> in the app. It happens at once.</span>
+</div>
+
+<h2>ऐप नहीं है? यहाँ अनुरोध भेजें</h2>
+<p>अपना मोबाइल नंबर डालें। हम 7 दिन के अंदर इसी नंबर पर फ़ोन करके पक्का करेंगे कि यह आप ही हैं, फिर खाता हटा देंगे।</p>
+<p lang="en"><strong>No app? Send a request here.</strong> Enter your mobile number. Within 7 days we call that number to make sure it's
+really you, then delete the account.</p>
+
+<form method="post" action="">
+  <label for="phone">मोबाइल नंबर / Mobile number</label>
+  <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="98765 43210" maxlength="20"
+         value="{{ typed|default:'' }}" required>
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  {% if bad_phone %}<p class="error">सही 10 अंकों का मोबाइल नंबर डालें · <span lang="en">Enter a valid 10-digit mobile number</span></p>{% endif %}
+  {% if too_many %}<p class="error">बहुत बार कोशिश हो गई, थोड़ी देर बाद फिर कोशिश करें · <span lang="en">Too many tries, please try again later</span></p>{% endif %}
+  <button type="submit">खाता हटाने का अनुरोध भेजें / Request deletion</button>
+</form>
+
+<h2>क्या हटेगा / What is deleted</h2>
+<ul>
+  <li>नाम, फ़ोटो, मोबाइल नंबर, जगहें, मशीनें और उनकी फ़ोटो, सूचनाएँ। चल रही बुकिंग रद्द होंगी और दूसरे किसान को सूचना जाएगी।<br>
+      <span lang="en">Name, photo, mobile number, places, machines and their photos, notifications. Open bookings are cancelled and the other farmer is told.</span></li>
+  <li>पुरानी बुकिंग का रिकॉर्ड बिना नाम और नंबर के रहता है (दूसरे किसान के इतिहास के लिए)। लॉग और बैकअप 30 दिन में मिट जाते हैं।<br>
+      <span lang="en">Past bookings stay without your name or number (for the other farmer's history). Logs and backups are erased within 30 days.</span></li>
+</ul>
+<p>पूरी जानकारी: <a href="/privacy/">गोपनीयता नीति / Privacy policy</a>। सवाल: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, {{ support_phone }}</p>
+{% endblock %}

@@ -15,4 +15,5 @@ urlpatterns = [
     path("api/", include("listings.urls")),
     path("api/", include("bookings.urls")),
     path("api/", include("notifications.urls")),
+    path("", include("pages.urls")),  # /privacy/, /terms/, /delete-account/ (Phase 6 slice 3)
 ]

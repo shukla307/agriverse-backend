@@ -122,3 +122,36 @@ class PendingFirebaseCleanup(models.Model):
 
     def __str__(self):
         return f"{self.uid} ({self.attempts} tries)"
+
+
+class DeletionRequest(models.Model):
+    """
+    "Delete my account" from the web page (khetisadhan.com/delete-account, Phase 6 slice 3, Google Play): for people
+    who no longer have the app. Staff call the number to make sure it's really them, then press the admin action,
+    which runs the same deletion as the app (accounts/deletion.py). The page never says whether a number is registered.
+    Handled requests are forgotten after KEEP_DAYS (run_booking_jobs), as the privacy policy says.
+    """
+
+    KEEP_DAYS = 180
+
+    class Status(models.TextChoices):
+        OPEN = "open", "Open: call the number first"
+        DONE = "done", "Account deleted"
+        NO_ACCOUNT = "no_account", "No account with this number"
+        REJECTED = "rejected", "Not deleted (not confirmed by phone)"
+
+    phone = models.CharField(max_length=13, validators=[phone_validator])
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.OPEN)
+    # A keyed hash of the sender's IP, only to stop floods (5 an hour); never the IP itself.
+    ip_hash = models.CharField(max_length=64, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    handled_at = models.DateTimeField(null=True, blank=True)
+    handled_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    note = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        indexes = [models.Index(fields=["phone", "created_at"]), models.Index(fields=["ip_hash", "created_at"])]
+
+    def __str__(self):
+        return f"{self.phone} ({self.get_status_display()})"

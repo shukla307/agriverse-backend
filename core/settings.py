@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "listings",
     "bookings",
     "notifications",
+    "pages",
 ]
 
 MIDDLEWARE = [
@@ -128,6 +129,12 @@ FIREBASE_ADMIN_CREDENTIALS_PATH = os.environ.get("FIREBASE_ADMIN_CREDENTIALS_PAT
 
 # Profile "मदद के लिए फ़ोन करें" (GET /api/app-config/). Empty = the app hides the row. Moves into admin in Phase 6 slice 5.
 SUPPORT_PHONE = os.environ.get("SUPPORT_PHONE", "").strip()
+
+# The public pages (privacy policy, terms, delete-account; Phase 6 slice 3). The owner's details from decision §24.
+SITE_OWNER_NAME = os.environ.get("SITE_OWNER_NAME", "Kshitiza Shukla")
+SITE_CONTACT_EMAIL = os.environ.get("SITE_CONTACT_EMAIL", "kshitizashukla001@gmail.com")
+SITE_PHONE = os.environ.get("SITE_PHONE", "+91 93358 78887")  # shown on the pages even where the app has no SUPPORT_PHONE yet
+SITE_POLICY_UPDATED = "7 दिसंबर 2026 / 7 December 2026"  # change it whenever the policy or terms text changes
 
 # --- REST API ----------------------------------------------------------------
 

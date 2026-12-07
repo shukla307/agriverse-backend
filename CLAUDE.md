@@ -75,6 +75,11 @@
     narrow key `FIREBASE_ADMIN_CREDENTIALS_PATH`; empty = waits) deletes the Firebase login + `profiles/{uid}/`,
     `listings/{uid}/`; failures leave `PendingFirebaseCleanup` (uid only), retried by `run_booking_jobs`; a uid that signed
     up again is never deleted. `GET /api/me/deletion-preview/` = {bookings, listings}. Root conftest forces the key empty.
+  - `pages/` (Phase 6 slice 3): public HTML `/privacy/`, `/terms/`, `/delete-account/` (Hindi + English; owner details from
+    settings SITE_*; `SITE_POLICY_UPDATED` = change it with the text). The form is csrf_exempt on purpose (no login; Netlify
+    proxy) + honeypot + 5/hour per hashed IP + one open request per number; never reveals registration. `DeletionRequest`
+    (accounts) + admin action "Delete the account for this number" = `deletion.delete_account`; handled ones erased after
+    180 days by `run_booking_jobs`. **New apps must be added to `testpaths` in pytest.ini** (else their tests are skipped).
   - **Staging (decision §24):** Render `agriverse-api` from branch `v1` at https://api.khetisadhan.com (steps:
     `~/agriverse/docs/09-staging-setup.md`). `RENDER_EXTERNAL_HOSTNAME` is added to ALLOWED_HOSTS; `.python-version` = 3.11.9.
   - `core/storage.py` `bucket_path(url)`: the one check for "is this link a file in OUR bucket?".

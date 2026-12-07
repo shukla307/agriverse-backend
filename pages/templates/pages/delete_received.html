@@ -1,0 +1,10 @@
+{% extends "pages/base.html" %}
+{% block title %}अनुरोध मिल गया / Request received{% endblock %}
+{% block content %}
+<h1>अनुरोध मिल गया</h1>
+<div class="card">
+  अगर इस नंबर का खाता है, तो हम 7 दिन के अंदर इसी नंबर पर फ़ोन करके पक्का करेंगे, फिर खाता हटा देंगे।<br>
+  <span lang="en"><strong>Request received.</strong> If this number has an account, we will call it within 7 days to confirm, then delete the account.</span>
+</div>
+<p>सवाल: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>, {{ support_phone }}</p>
+{% endblock %}
